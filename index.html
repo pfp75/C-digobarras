@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generador de Códigos de Barra - Proyecto para estudiantes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Generador de Códigos de Barra</h1>
+    <p>Completa los datos y genera un código de barra para tus pruebas en clase.</p>
+  </header>
+
+  <main class="container">
+    <form id="barcodeForm" class="card">
+      <label>Contenido del código (texto o números)
+        <input id="text" type="text" placeholder="Ej: 123456789012" required>
+      </label>
+
+      <label>Tipo de código
+        <select id="format">
+          <option value="CODE128">CODE128 (alfa-numérico)</option>
+          <option value="EAN13">EAN13 (13 dígitos)</option>
+          <option value="UPC">UPC (12 dígitos)</option>
+          <option value="CODE39">CODE39</option>
+          <option value="ITF-14">ITF-14</option>
+        </select>
+      </label>
+
+      <label>Ancho (px)
+        <input id="width" type="number" value="2" min="1">
+      </label>
+
+      <label>Altura (px)
+        <input id="height" type="number" value="100" min="20">
+      </label>
+
+      <label>
+        Mostrar texto (debajo del código)
+        <input id="displayValue" type="checkbox" checked>
+      </label>
+
+      <div class="buttons">
+        <button id="generate" type="button">Generar código</button>
+        <button id="download" type="button" disabled>Descargar PNG</button>
+        <button id="clear" type="button" class="secondary">Limpiar</button>
+      </div>
+    </form>
+
+    <section class="preview card">
+      <h2>Previsualización</h2>
+      <div id="previewArea">
+        <!-- Aquí aparecerá el SVG/canvas del código -->
+      </div>
+      <div id="meta"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Proyecto educativo — listo para subir a GitHub. Usa conexión a internet para cargar la librería CDN de JsBarcode.</small>
+  </footer>
+
+  <!-- JsBarcode desde CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
